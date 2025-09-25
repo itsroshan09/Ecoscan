@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fullscreen Slideshow with Eco Identity Card</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* Background slideshow */
+    .slideshow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+    }
+
+    .slideshow img {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .slideshow img.active {
+      opacity: 1;
+    }
+
+    /* Card Container */
+    .card-container {
+      position: absolute;
+      top: 50%;
+      left: 50px;
+      transform: translateY(-50%);
+    }
+
+    /* Identity Card */
+    .identity-card {
+      width: 340px;
+      height: 200px;
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(18px);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: #fff;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .identity-card:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 12px 36px rgba(0,0,0,0.45);
+    }
+
+    .identity-header {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .user-icon {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4CAF50, #2196F3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 30px;
+      color: white;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+    }
+
+    .user-details h2 {
+      font-size: 1.3rem;
+      margin-bottom: 5px;
+    }
+
+    .user-details p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      font-weight: 500;
+    }
+
+    /* Score section with circular progress */
+    .score-section {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 10px;
+    }
+
+    .circular-progress {
+      position: relative;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: conic-gradient(#4CAF50 var(--progress), #444 var(--progress));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .circular-progress::before {
+      content: "";
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 50%;
+    }
+
+    .progress-value {
+      position: relative;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #fff;
+      text-align: center;
+    }
+
+    .progress-value span {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: normal;
+      opacity: 0.85;
+    }
+
+    /* Social Icons */
+    .social-icons {
+      margin-top: 15px;
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+    }
+
+    .social-icons a {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 18px;
+      transition: 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    .social-icons a:hover {
+      transform: scale(1.15);
+      background: linear-gradient(135deg, #4CAF50, #2196F3);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .identity-card {
+        width: 280px;
+        height: 180px;
+        padding: 15px;
+      }
+
+      .user-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 24px;
+      }
+
+      .circular-progress {
+        width: 70px;
+        height: 70px;
+      }
+
+      .circular-progress::before {
+        width: 55px;
+        height: 55px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background slideshow -->
+  <div class="slideshow"></div>
+
+  <!-- Identity Card -->
+  <div class="card-container">
+    <div class="identity-card">
+      <div class="identity-header">
+        <div class="user-icon">👤</div>
+        <div class="user-details">
+          <h2>Roshan Patil</h2>
+          <p>Eco Warrior</p>
+        </div>
+      </div>
+      <div class="score-section">
+        <div class="circular-progress" style="--progress: 0deg;">
+          <div class="progress-value">0<span>Score</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social Media Icons -->
+    <div class="social-icons">
+      <a href="#"><i class="fab fa-instagram"></i></a>
+      <a href="#"><i class="fab fa-whatsapp"></i></a>
+      <a href="#"><i class="fab fa-twitter"></i></a>
+    </div>
+  </div>
+
+  <script>
+    /* Background slideshow */
+    const totalImages = 5; // number of tree{i}.png images
+    const slideshow = document.querySelector('.slideshow');
+    let currentIndex = 0;
+
+    for (let i = 1; i <= totalImages; i++) {
+      const img = document.createElement('img');
+      img.src = `images/tree${i}.png`;
+      if (i === 1) img.classList.add('active');
+      slideshow.appendChild(img);
+    }
+
+    const images = document.querySelectorAll('.slideshow img');
+
+    function changeImage() {
+      images[currentIndex].classList.remove('active');
+      currentIndex = (currentIndex + 1) % totalImages;
+      images[currentIndex].classList.add('active');
+    }
+    setInterval(changeImage, 1500);
+
+    /* Animated Social Score */
+    const progressBar = document.querySelector('.circular-progress');
+    const progressValue = document.querySelector('.progress-value');
+    let score = 45; // target score
+    let start = 0;
+
+    const progressInterval = setInterval(() => {
+      if (start >= score) {
+        clearInterval(progressInterval);
+      } else {
+        start++;
+        let angle = (start / 100) * 360;
+        progressBar.style.setProperty("--progress", `${angle}deg`);
+        progressValue.innerHTML = `${start}<span>Score</span>`;
+      }
+    }, 40);
+  </script>
+
+</body>
+</html>

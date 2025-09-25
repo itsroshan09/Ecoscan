@@ -1,0 +1,275 @@
+:root {
+    /* --- Logo-derived Colors --- */
+    --primary-green-dark: #4A7D5C;
+    --primary-green-light: #9BD19F;
+    --accent-blue: #A8E6F0;
+    --accent-yellow: #F9F9C6;
+    --accent-pink: #FFDEDE;
+    --dark-accent: #2E4D3E; /* For very dark text/shadows */
+
+    /* --- Theme-specific variables (derived from logo colors) --- */
+    --light-bg: #F5F8EF; /* Very light, soft green-tinted background */
+    --dark-bg: #222E2B; /* Dark green/blue for dark mode */
+
+    --light-card-bg: rgba(245, 248, 239, 0.85); /* Slightly transparent light background */
+    --dark-card-bg: rgba(34, 46, 43, 0.85); /* Slightly transparent dark background */
+
+    --light-text-color: var(--dark-accent);
+    --dark-text-color: var(--light-bg);
+
+    --button-primary-bg: var(--primary-green-dark);
+    --button-primary-hover-bg: #3A624A; /* Slightly darker green */
+    --button-danger-bg: #E74C3C; /* Keeping red for danger */
+    --button-danger-hover-bg: #C0392B;
+
+    /* --- General UI --- */
+    --box-shadow-light: 0 16px 40px rgba(0, 0, 0, 0.15);
+    --box-shadow-dark: 0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Base theme application */
+[data-bs-theme="light"] {
+    --bs-body-bg: var(--light-bg);
+    --bs-body-color: var(--light-text-color);
+    --navbar-brand-color: var(--primary-green-dark);
+}
+
+[data-bs-theme="dark"] {
+    --bs-body-bg: var(--dark-bg);
+    --bs-body-color: var(--dark-text-color);
+    --navbar-brand-color: var(--primary-green-light);
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* --- Animated Gradient Background --- */
+.gradient-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(45deg, var(--accent-blue), var(--accent-yellow), var(--accent-pink));
+    background-size: 200% 200%;
+    animation: gradient-animation 15s ease infinite;
+}
+
+[data-bs-theme="dark"] .gradient-background {
+    background: linear-gradient(45deg, #1A2E2A, #182C28, #1A2E2A); /* Subtle dark gradient */
+    background-size: 200% 200%;
+    animation: gradient-animation 15s ease infinite;
+}
+
+@keyframes gradient-animation {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* --- Main Content & Video --- */
+#main-container {
+    width: 100vw;
+    height: calc(100vh - 56px);
+}
+
+#video-container {
+    width: 90%;
+    max-width: 800px;
+    aspect-ratio: 16 / 9;
+    background-color: var(--dark-card-bg); /* Use dark variable for a subtle transparent look */
+    border-radius: 1.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: var(--box-shadow-dark);
+    transition: box-shadow 0.3s ease;
+}
+
+[data-bs-theme="light"] #video-container {
+    background-color: var(--light-card-bg);
+    box-shadow: var(--box-shadow-light);
+}
+
+#video-container.active {
+    box-shadow: 0 0 30px 5px var(--accent-blue);
+}
+
+#webcam {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+/* --- Scanner Reticle --- */
+.scanner-overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.scanner-line {
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+    box-shadow: 0 0 10px var(--accent-blue);
+    animation: scan 3s linear infinite;
+    border-radius: 3px;
+}
+
+@keyframes scan {
+    0% { transform: translateY(-100px); }
+    50% { transform: translateY(100px); }
+    100% { transform: translateY(-100px); }
+}
+
+/* --- Premium Buttons --- */
+.btn-premium {
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    color: white;
+    background: var(--button-primary-bg);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-premium:hover {
+    background: var(--button-primary-hover-bg);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.btn-premium-danger {
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    color: white;
+    background: var(--button-danger-bg);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.btn-premium-danger:hover {
+    background: var(--button-danger-hover-bg);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Enhanced Result Card (UPDATED) --- */
+.result-card {
+    width: 90%;
+    max-width: 400px;
+    z-index: 100;
+    border: 1px solid transparent;
+    border-radius: 1rem;
+    backdrop-filter: blur(20px);
+    background: var(--light-card-bg);
+    animation: fadeIn 0.5s ease-out forwards;
+    padding: 0;
+}
+
+[data-bs-theme="dark"] .result-card {
+    background: var(--dark-card-bg);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-icon { width: 60px; height: 60px; object-fit: contain; }
+.bin-icon { width: 60px; height: 60px; object-fit: contain; }
+
+.progress-bar {
+    transition: width 0.5s ease-in-out;
+}
+
+.logo {
+    height: 80px;
+    width: auto;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+/* --- Artistic Title --- */
+.title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2.3rem; /* Smaller for navbar */
+    font-weight: 700;
+    color: var(--primary-green-dark);
+    text-shadow: 
+        1px 1px 0 var(--light-bg), 
+        -1px -1px 0 var(--light-bg),
+        1px -1px 0 var(--light-bg),
+        -1px 1px 0 var(--light-bg),
+        3px 3px 0 rgba(74, 125, 92, 0.4); /* Shadow from logo green */
+    letter-spacing: 1px;
+    animation: none; /* Removed glow from the navbar title */
+    display: inline-block;
+}
+
+[data-bs-theme="dark"] .title {
+    color: var(--primary-green-light);
+    text-shadow: 
+        1px 1px 0 var(--dark-bg), 
+        -1px -1px 0 var(--dark-bg),
+        1px -1px 0 var(--dark-bg),
+        -1px 1px 0 var(--dark-bg),
+        3px 3px 0 rgba(155, 209, 159, 0.4);
+}
+
+/* New: Tooltip for User Guidance */
+.tooltip-container {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.tooltip-text {
+    visibility: hidden;
+    width: 200px;
+    background-color: var(--dark-accent);
+    color: var(--light-bg);
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 0;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%; /* Position above the button */
+    left: 50%;
+    margin-left: -100px; /* Center the tooltip */
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.tooltip-text::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: var(--dark-accent) transparent transparent transparent;
+}
+
+.tooltip-container:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+}
